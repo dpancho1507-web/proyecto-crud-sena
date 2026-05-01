@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD Productos</title>
+</head>
+<body>
+
+  <h1>Gestión de Productos</h1>
+
+  <h2>Agregar Producto</h2>
+  <form id="form">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="number" id="precio" placeholder="Precio" required>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <h2>Lista de Productos</h2>
+  <ul id="lista"></ul>
+
+  <script>
+    const form = document.getElementById('form');
+    const lista = document.getElementById('lista');
+
+    function cargarProductos() {
+      fetch('/productos')
+        .then(res => res.json())
+        .then(data => {
+          lista.innerHTML = '';
+          data.forEach(p => {
+            lista.innerHTML += `<li>${p.nombre} - $${p.precio}</li>`;
+          });
+        });
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      fetch('/productos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: nombre.value,
+          precio: precio.value
+        })
+      }).then(() => cargarProductos());
+    });
+
+    cargarProductos();
+  </script>
+
+</body>
+</html>
